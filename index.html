@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ImportBoard Reproduction</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .container {
+        text-align: center;
+        margin-top: 100px;
+      }
+
+      button {
+        background-color: #007cba;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 18px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 10px;
+      }
+
+      button:hover {
+        background-color: #005a8a;
+      }
+
+      button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+
+      .status {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 5px;
+      }
+
+      .status.loading {
+        background-color: #fff3cd;
+        border: 1px solid #ffeaa7;
+      }
+
+      .status.success {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+      }
+
+      .status.error {
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+      }
+
+      .logs {
+        margin-top: 20px;
+        text-align: left;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        padding: 15px;
+        max-height: 400px;
+        overflow-y: auto;
+        font-family: monospace;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>ImportBoard Reproduction</h1>
+      <p>This is a minimal reproduction for testing the importBoard function with LiveStore.</p>
+
+      <button id="importBtn">Trigger Materialize Error</button>
+
+      <div id="status" class="status" style="display: none"></div>
+      <div id="logs" class="logs"></div>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

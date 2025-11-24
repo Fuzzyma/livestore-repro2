@@ -1,0 +1,33 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whiteboard-app",
+  "compatibility_date": "2025-10-11",
+  "main": "server/index.ts",
+  "assets": {
+    "not_found_handling": "single-page-application",
+  },
+  "observability": {
+    "enabled": true,
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "SYNC_BACKEND_DO", "class_name": "SyncBackendDO" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SyncBackendDO"] }],
+  "vars": { "ADMIN_SECRET": "CHANGE_IN_PRODUCTION" },
+  "env": {
+    "production": {
+      "vars": { "ADMIN_SECRET": "<PRODUCTION_ADMIN_SECRET>" },
+    },
+    "staging": {
+      "vars": { "ADMIN_SECRET": "<STAGING_ADMIN_SECRET>" },
+    },
+    "development": {
+      "vars": { "ADMIN_SECRET": "CHANGE_IN_PRODUCTION" },
+    },
+  },
+  "compatibility_flags": ["nodejs_compat", "enable_request_signal"],
+}

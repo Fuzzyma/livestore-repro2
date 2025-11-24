@@ -1,0 +1,28 @@
+{
+  "name": "importboard-reproduction",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@livestore/adapter-web": "0.4.0-dev.17",
+    "@livestore/livestore": "0.4.0-dev.17",
+    "@livestore/sync-cf": "0.4.0-dev.17",
+    "@livestore/utils": "^0.4.0-dev.17",
+    "@livestore/wa-sqlite": "0.4.0-dev.17",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.13.15",
+    "@types/node": "^24.0.14",
+    "@types/uuid": "^10.0.0",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.5",
+    "wrangler": "^4.45.0"
+  }
+}
